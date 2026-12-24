@@ -219,6 +219,7 @@ button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 
 <script>
 const SETTINGS = {
+  size: 0.75,
   sound: true,
   mix_time: 10,
   leaf_time: 11,
@@ -1451,7 +1452,7 @@ function turn(direction) {
 function resize() {
   const width = document.documentElement.clientWidth, height = document.documentElement.clientHeight;
   wide = width >= height * .95;
-  unit = Math.min(width / (wide ? 70 : 35), height / 50.5);
+  unit = Math.min(width / (wide ? 70 : 35), height / 50.5) * (wide ? SETTINGS.size : 1);
   get('scene').style.fontSize = unit + 'px';
   stages.forEach(stage => { if (!stage.game && stage.id !== 'exam') stage.reset(); stage.resize(); });
   if (!currentStage() || !currentStage().playing) show();
